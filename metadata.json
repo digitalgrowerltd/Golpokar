@@ -1,0 +1,6 @@
+{
+  "name": "Golpokar | গল্পকার",
+  "description": "Golpokar (গল্পকার) — Dhaka-based Bengali & English literary publishing house, Boimela 2027 catalog, monthly magazine, and online bookstore with instant PDF downloads and bKash/Nagad checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
