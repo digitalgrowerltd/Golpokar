@@ -135,13 +135,13 @@ export function BookDetailModal({
                         {isBn ? 'ডিজিটাল PDF' : 'Instant PDF'}
                       </span>
                       <span className="font-mono font-bold text-zinc-950 tabular-nums">
-                        {isBn ? '৳৫০' : '$1.00'}
+                        {isBn ? '৳২০' : '$2.00'}
                       </span>
                     </div>
                     <p className="mt-1 text-xs text-zinc-500">
                       {isBn
-                        ? 'পেমেন্টের সাথে সাথে ডাউনলোড (International $1)'
-                        : 'Instant download · ৳50 in Bangladesh'}
+                        ? 'পেমেন্টের সাথে সাথে ডাউনলোড (International $2)'
+                        : 'Instant download · ৳20 in Bangladesh'}
                     </p>
                   </button>
 

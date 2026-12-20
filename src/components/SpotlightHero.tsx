@@ -1,5 +1,4 @@
 import { Clock } from 'lucide-react';
-import { motion } from 'motion/react';
 import { type BookItem, type Language, PUBLISHER_INFO } from '../data/catalog';
 
 interface SpotlightHeroProps {
@@ -7,6 +6,29 @@ interface SpotlightHeroProps {
   spotlightBook: BookItem;
   onAddToCart: (book: BookItem, format: 'pdf' | 'print') => void;
 }
+
+const SPOTLIGHT_EXCERPTS: { bn: string; en: string }[] = [
+  {
+    bn: 'সোফায় খবরের কাগজ রেখে উঠে দাঁড়ালেন শৈবাল চৌধুরী। পায়চারী করলেন। দু’তিন বার। তারপর ইরফান আলী খান সাহেবের মুখের কাছে এসে জিজ্ঞেস করলেন শ্রেয়াকে চেনেন?',
+    en: 'Shaibal Chowdhury placed the newspaper on the sofa and stood up. He paced two or three times, then came close to Irfan Ali Khan and asked, “Do you know Shreya?”',
+  },
+  {
+    bn: 'কাল মধ্যরাত নাগাদ ও আত্মহত্যা করেছে। আর আত্মহত্যার আগে একটা সুইসাইড নোট লিখে গেছে। সুইসাইড নোটে আপনার এবং আমার দু’জনের নামই লিখা আছে। আর সে জন্যেই আমি আপনার কাছে ছুটে এসেছি।',
+    en: 'She took her own life around midnight last night, leaving behind a suicide note. Both your name and mine are written in that note. That is why I rushed straight to you.',
+  },
+  {
+    bn: 'পুলিশে ফোন করবেন কি করবেন না ভাবছেন ইরফান আলী। শৈবাল চৌধুরী কী আমাকে ব্ল্যাক মেইল করছে? লোকটির নাম কি আসলেই শৈবাল চৌধুরী? নাকি অন্য কিছু। আর কেনইবা সে আমাকে ব্ল্যাকমেইল করতে যাবে। কাজের বুয়া রতনের মাকে চেনে। তাহলে কী রতনের মা...।',
+    en: 'Irfan Ali wonders whether to call the police. Is Shaibal Chowdhury trying to blackmail him? Is that even his real name? And why would he? He knows Ratan’s mother, the housemaid—could Ratan’s mother be involved...?',
+  },
+  {
+    bn: 'ভাবছি একটি মেয়ে কতো সহজেই তার অতীত লুকিয়ে রেখে পূত-পবিত্র হয়ে অন্য একজন পুরুষের সাথে সম্পর্ক গড়ে তুলতে পারে। কী অদ্ভুত! তাই না?',
+    en: 'I wonder how easily a young woman can hide her past and begin a new relationship with another man as if untouched. How strange—isn’t it?',
+  },
+  {
+    bn: 'মানুষ এতোটাই আত্মকেন্দ্রিক এবং যান্ত্রিক হয়ে পড়েছে যে তাদের নিজেদের জীবনযুদ্ধ, আরও একটু ভালো থাকার প্রতিযোগিতা ছাড়া প্রতিবেশী নিয়ে ভাববার সময় নেই। একটা বিল্ডিং এ পঞ্চাশ থেকে একশ’টা ফ্ল্যাট থাকছে। প্রতি ফ্ল্যাটে গড়ে চারজন থাকলেও পঞ্চাশটি ফ্ল্যাটে দুইশ জন মানুষ থাকে। এক ছাদের নীচে থেকেও সবাই যেন পর। বিল্ডিং এর এক কোনার ফ্ল্যাটে নতুন শিশু জন্ম নিয়েছে তো অন্য কোনার ফ্ল্যাটের বুড়ো শিশু মৃত্যুবরণ করছে। নতুন শিশু জন্মের সংবাদটি ঘটা করে না জানালেও বুড়োশিশুর মৃত্যুর খবরটি মসজিদের মাইকেই জানিয়ে দেয়।',
+    en: 'People have grown so self-centered and mechanical that, caught in their own struggles to get ahead, they have no time to think about their neighbors. A single building holds fifty to a hundred flats—two hundred souls under one roof, yet strangers to each other. A child is born in one corner while an elder passes away in another; the birth goes unannounced, yet the death is broadcast from the mosque loudspeaker.',
+  },
+];
 
 export function SpotlightHero({
   lang,
@@ -36,17 +58,17 @@ export function SpotlightHero({
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-7 sm:py-12 lg:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
-          {/* Left Column: Title + Single Coming Soon E-Commerce Button */}
-          <div className="lg:col-span-6 flex flex-col justify-between gap-5 sm:gap-7 py-1 sm:py-2">
-            <div className="space-y-4 sm:space-y-6">
-              <div className="space-y-2.5 sm:space-y-3">
+          {/* Left Column: Title + Book Excerpts + Single Coming Soon E-Commerce Button */}
+          <div className="lg:col-span-7 flex flex-col justify-between gap-5 sm:gap-6 py-1 sm:py-2">
+            <div className="space-y-4 sm:space-y-5">
+              <div className="space-y-2 sm:space-y-2.5">
                 <p className="text-xs sm:text-sm font-semibold text-amber-300 tracking-wide drop-shadow-xs">
                   {isBn
                     ? 'গল্পকার প্রকাশনা · ১২তম বর্ষের বিশেষ নিবেদন'
                     : 'Golpokar Publications · Year 12 Featured Edition'}
                 </p>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.18] text-balance drop-shadow-md">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.18] text-balance drop-shadow-md">
                   {isBn ? 'মেয়েটির কোন দোষ ছিল না' : 'Meyetir Kono Dosh Chilo Na'}
                 </h1>
 
@@ -56,10 +78,22 @@ export function SpotlightHero({
                   </p>
                 )}
               </div>
+
+              {/* Plain paragraphs directly beneath the title */}
+              <div className="space-y-3 pt-1">
+                {SPOTLIGHT_EXCERPTS.map((excerpt, idx) => (
+                  <p
+                    key={idx}
+                    className="text-sm sm:text-[15px] leading-relaxed text-zinc-100 drop-shadow-xs"
+                  >
+                    {isBn ? excerpt.bn : excerpt.en}
+                  </p>
+                ))}
+              </div>
             </div>
 
             {/* Single Upcoming E-Commerce Button (Not Orderable Yet) */}
-            <div className="pt-1 sm:pt-2">
+            <div className="pt-0.5">
               <button
                 type="button"
                 disabled
@@ -76,176 +110,19 @@ export function SpotlightHero({
             </div>
           </div>
 
-          {/* Right Column: User's 3rd Image with Animated Flowing Crimson Tears */}
-          <div className="lg:col-span-6 flex justify-center">
-            <div className="relative w-full max-w-[460px] aspect-[420/460] rounded-2xl overflow-hidden border-2 border-amber-300/60 shadow-2xl bg-[#c9c3bc]">
-              {/* Subtle breathing living-canvas container */}
-              <motion.div
-                className="relative w-full h-full"
-                animate={{ scale: [1, 1.028, 1] }}
-                transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <img
-                  src={PUBLISHER_INFO.spotlightImage}
-                  alt={
-                    isBn
-                      ? 'মেয়েটির কোন দোষ ছিল না — চিত্রকর্ম'
-                      : 'Meyetir Kono Dosh Chilo Na — Illustrated Artwork'
-                  }
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-
-                {/* Precision-aligned SVG overlay matching 420x460 coordinates of image 3 */}
-                <svg
-                  viewBox="0 0 420 460"
-                  preserveAspectRatio="none"
-                  className="absolute inset-0 w-full h-full pointer-events-none"
-                  aria-hidden="true"
-                >
-                  <defs>
-                    <radialGradient id="tearGlow" cx="50%" cy="40%" r="60%">
-                      <stop offset="0%" stopColor="#ff4d3b" stopOpacity="0.95" />
-                      <stop offset="55%" stopColor="#cc1406" stopOpacity="0.92" />
-                      <stop offset="100%" stopColor="#7a0600" stopOpacity="0.88" />
-                    </radialGradient>
-                    <linearGradient id="streamSheen" x1="0%" y1="0%" x2="0%" y2="100%">
-                      <stop offset="0%" stopColor="#ff6b57" stopOpacity="0" />
-                      <stop offset="45%" stopColor="#ff6b57" stopOpacity="0.65" />
-                      <stop offset="100%" stopColor="#b30b00" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Glistening wet pulse inside left & right crimson eye pools */}
-                  <motion.ellipse
-                    cx="120"
-                    cy="198"
-                    rx="18"
-                    ry="5"
-                    fill="#ff5c47"
-                    opacity={0.35}
-                    animate={{ opacity: [0.15, 0.55, 0.15], scaleX: [0.94, 1.04, 0.94] }}
-                    transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-                  />
-                  <motion.ellipse
-                    cx="312"
-                    cy="126"
-                    rx="16"
-                    ry="4.5"
-                    fill="#ff5c47"
-                    opacity={0.35}
-                    animate={{ opacity: [0.2, 0.55, 0.2], scaleX: [0.95, 1.04, 0.95] }}
-                    transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut', delay: 0.7 }}
-                  />
-
-                  {/* Left Eye Flowing Crimson Tear Stream + Falling Droplets */}
-                  <motion.line
-                    x1="120"
-                    y1="202"
-                    x2="233"
-                    y2="460"
-                    stroke="url(#streamSheen)"
-                    strokeWidth="6.5"
-                    strokeLinecap="round"
-                    strokeDasharray="38 110"
-                    animate={{ strokeDashoffset: [148, -148] }}
-                    transition={{ duration: 4.4, repeat: Infinity, ease: 'linear' }}
-                  />
-
-                  <motion.g
-                    initial={{ x: 118, y: 198, opacity: 0 }}
-                    animate={{
-                      x: [118, 148, 195, 233],
-                      y: [198, 268, 374, 462],
-                      opacity: [0, 0.95, 0.95, 0],
-                      scale: [0.65, 1.05, 1.12, 0.85],
-                    }}
-                    transition={{
-                      duration: 4.2,
-                      repeat: Infinity,
-                      ease: 'easeIn',
-                    }}
-                  >
-                    <path
-                      d="M0,-9 C4,-2 6,3 6,6 A6,6 0 1,1 -6,6 C-6,3 -4,-2 0,-9 Z"
-                      fill="url(#tearGlow)"
-                    />
-                    <circle cx="-1.5" cy="5.5" r="1.4" fill="#ffd2cc" opacity="0.85" />
-                  </motion.g>
-
-                  <motion.g
-                    initial={{ x: 121, y: 202, opacity: 0 }}
-                    animate={{
-                      x: [121, 160, 206, 236],
-                      y: [202, 290, 396, 464],
-                      opacity: [0, 0.88, 0.9, 0],
-                      scale: [0.55, 0.9, 0.95, 0.75],
-                    }}
-                    transition={{
-                      duration: 4.2,
-                      repeat: Infinity,
-                      ease: 'easeIn',
-                      delay: 2.1,
-                    }}
-                  >
-                    <path
-                      d="M0,-7 C3,-1.5 4.5,2 4.5,4.5 A4.5,4.5 0 1,1 -4.5,4.5 C-4.5,2 -3,-1.5 0,-7 Z"
-                      fill="url(#tearGlow)"
-                    />
-                  </motion.g>
-
-                  {/* Right Eye Flowing Crimson Tear Stream + Falling Droplet */}
-                  <motion.line
-                    x1="312"
-                    y1="128"
-                    x2="373"
-                    y2="300"
-                    stroke="url(#streamSheen)"
-                    strokeWidth="5.5"
-                    strokeLinecap="round"
-                    strokeDasharray="30 90"
-                    animate={{ strokeDashoffset: [120, -120] }}
-                    transition={{ duration: 3.9, repeat: Infinity, ease: 'linear', delay: 0.9 }}
-                  />
-
-                  <motion.g
-                    initial={{ x: 312, y: 128, opacity: 0 }}
-                    animate={{
-                      x: [312, 336, 360, 373, 376],
-                      y: [128, 194, 260, 300, 342],
-                      opacity: [0, 0.95, 0.95, 0.9, 0],
-                      scale: [0.6, 1, 1.05, 1.15, 0.7],
-                    }}
-                    transition={{
-                      duration: 4.6,
-                      repeat: Infinity,
-                      ease: 'easeIn',
-                      delay: 0.9,
-                    }}
-                  >
-                    <path
-                      d="M0,-8 C3.5,-1.5 5,2.5 5,5 A5,5 0 1,1 -5,5 C-5,2.5 -3.5,-1.5 0,-8 Z"
-                      fill="url(#tearGlow)"
-                    />
-                    <circle cx="-1.2" cy="4.8" r="1.2" fill="#ffd2cc" opacity="0.85" />
-                  </motion.g>
-                </svg>
-
-                {/* Subtle wet specular shimmer on paper */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none"
-                  animate={{ opacity: [0.15, 0.4, 0.15] }}
-                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-                  aria-hidden="true"
-                />
-              </motion.div>
-
-              {/* Title Plate at bottom of artwork */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-5 sm:p-6">
-                <p className="text-xl sm:text-2xl font-bold text-amber-100 font-editorial">
-                  মেয়েটির কোন দোষ ছিল না
-                </p>
-              </div>
+          {/* Right Column: Official Cover Image for মেয়েটির কোন দোষ ছিল না */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-[360px] sm:max-w-[410px] aspect-[463/530] rounded-2xl overflow-hidden border-2 border-amber-300/70 shadow-2xl bg-black">
+              <img
+                src="/assets/aistudio/______________0f8b601f.jpg"
+                alt={
+                  isBn
+                    ? 'মুহাম্মদ মহিউদ্দিন — মেয়েটির কোনো দোষ ছিল না'
+                    : 'Muhammad Mohiuddin — Meyetir Kono Dosh Chilo Na'
+                }
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-center"
+              />
             </div>
           </div>
         </div>

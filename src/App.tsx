@@ -6,6 +6,7 @@ import { BookstoreSection } from './components/BookstoreSection';
 import { CartCheckoutDrawer, type CartEntry } from './components/CartCheckoutDrawer';
 import { FooterSection } from './components/FooterSection';
 import { HeaderBar } from './components/HeaderBar';
+import { HeroSlider } from './components/HeroSlider';
 import { MagazineSection } from './components/MagazineSection';
 import { MonthlyMagazinesSection } from './components/MonthlyMagazinesSection';
 import { SpotlightHero } from './components/SpotlightHero';
@@ -103,8 +104,8 @@ export default function App() {
       const fmt =
         format === 'pdf'
           ? lang === 'bn'
-            ? 'PDF (৳৫০)'
-            : 'PDF ($1.00)'
+            ? 'PDF (৳২০)'
+            : 'PDF ($2.00)'
           : lang === 'bn'
             ? `মুদ্রিত বই (${formatBdt(book.printPriceBdt, 'bn')})`
             : `Print (${formatBdt(book.printPriceBdt, 'en')})`;
@@ -164,14 +165,17 @@ export default function App() {
       />
 
       <main className="flex-1">
-        {/* Section 1: Top Content — মেয়েটির কোন দোষ ছিল না (Artwork + Title, NO article) */}
+        {/* Section 1: Mobile-Friendly Hero Image Slider (3 Event Photos) */}
+        <HeroSlider lang={lang} />
+
+        {/* Section 2: মেয়েটির কোন দোষ ছিল না (Artwork + Title, NO article) */}
         <SpotlightHero
           lang={lang}
           spotlightBook={spotlightBook}
           onAddToCart={(book, fmt) => handleAddToCart(book, fmt, true)}
         />
 
-        {/* Section 2: Boimela 2027 Large Showcase (Images 1, 2, 3, 4, 5) */}
+        {/* Section 3: Boimela 2027 Large Showcase (Images 1, 2, 3, 4, 5) */}
         <BoimelaShowcase
           lang={lang}
           books={boimelaBooks}
@@ -179,7 +183,7 @@ export default function App() {
           onBuyNow={(book, fmt) => handleAddToCart(book, fmt, true)}
         />
 
-        {/* Section 3: E-Commerce Bookstore — গল্পকার প্রকাশিত বই */}
+        {/* Section 4: E-Commerce Bookstore — গল্পকার প্রকাশিত বই */}
         <BookstoreSection
           lang={lang}
           books={BOOKS_CATALOG}
@@ -191,10 +195,10 @@ export default function App() {
           onAddToCart={handleAddToCart}
         />
 
-        {/* Section 4: Golpokar Monthly Magazine & Community Showcase */}
+        {/* Section 5: Golpokar Monthly Magazine & Community Showcase */}
         <MagazineSection lang={lang} />
 
-        {/* Section 5: গল্পকার মাসিক পত্রিকাসমূহ (42 Issues · ৳60 each · 4 cards per row) */}
+        {/* Section 6: গল্পকার মাসিক পত্রিকাসমূহ (42 Issues · ৳60 each · 4 cards per row) */}
         <MonthlyMagazinesSection
           lang={lang}
           magazines={MONTHLY_MAGAZINES}
@@ -204,7 +208,7 @@ export default function App() {
           onAddToCart={handleAddToCart}
         />
 
-        {/* Section 6: About Golpokar (আমাদের সম্পর্কে) */}
+        {/* Section 7: About Golpokar (আমাদের সম্পর্কে) */}
         <AboutSection
           lang={lang}
           onExploreBooks={() => handleSelectCategoryFromMenu('all')}

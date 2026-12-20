@@ -278,8 +278,8 @@ export function CartCheckoutDrawer({
                   </p>
                   <p className="text-sm text-zinc-500 max-w-xs mx-auto">
                     {isBn
-                      ? 'যেকোনো বইয়ের PDF (৳৫০ / $1) বা মুদ্রিত সংস্করণ (৳১৫০ থেকে শুরু) বেছে নিন।'
-                      : 'Add any Golpokar book as a Digital PDF ($1 / ৳50) or Printed Edition (starting from ৳150).'}
+                      ? 'যেকোনো বইয়ের PDF (৳২০ / $2) বা মুদ্রিত সংস্করণ (৳১৫০ থেকে শুরু) বেছে নিন।'
+                      : 'Add any Golpokar book as a Digital PDF ($2 / ৳20) or Printed Edition (starting from ৳150).'}
                   </p>
                 </div>
               ) : (
@@ -322,8 +322,8 @@ export function CartCheckoutDrawer({
                             <p className="text-xs text-zinc-500 mt-0.5">
                               {entry.format === 'pdf'
                                 ? isBn
-                                  ? 'ডিজিটাল PDF · ৳৫০ ($1 Int.)'
-                                  : 'Digital PDF · $1.00 (৳50 BDT)'
+                                  ? 'ডিজিটাল PDF · ৳২০ ($2 Int.)'
+                                  : 'Digital PDF · $2.00 (৳20 BDT)'
                                 : entry.book.isMagazineIssue
                                   ? isBn
                                     ? `মাসিক পত্রিকা · ${formatBdt(entry.book.printPriceBdt, 'bn')}`
@@ -414,7 +414,7 @@ export function CartCheckoutDrawer({
                         : 'border-zinc-200 text-zinc-700 hover:bg-zinc-50'
                     }`}
                   >
-                    {isBn ? 'আন্তর্জাতিক ($1)' : 'Int’l ($1 PDF)'}
+                    {isBn ? 'আন্তর্জাতিক ($2)' : 'Int’l ($2 PDF)'}
                   </button>
                 </div>
               </div>
@@ -467,8 +467,8 @@ export function CartCheckoutDrawer({
                 <p className="text-xs text-zinc-600 leading-relaxed">
                   {paymentMethod === 'international_card'
                     ? isBn
-                      ? `আন্তর্জাতিক পাঠকদের জন্য প্রতিটি PDF $1.00। আপনার মোট প্রদেয় $${totalUsd}.00 USD। পেমেন্ট রেফারেন্স বা Auth ID নিচে দিন—সিস্টেম স্বয়ংক্রিয়ভাবে কনফার্ম করে ডাউনলোড লিংক চালু করবে।`
-                      : `International PDF rate is $1.00 per book. Total payable: $${totalUsd}.00 USD. Enter your payment authorization reference below for instant automated confirmation.`
+                      ? `আন্তর্জাতিক পাঠকদের জন্য প্রতিটি PDF $2.00। আপনার মোট প্রদেয় $${totalUsd}.00 USD। পেমেন্ট রেফারেন্স বা Auth ID নিচে দিন—সিস্টেম স্বয়ংক্রিয়ভাবে কনফার্ম করে ডাউনলোড লিংক চালু করবে।`
+                      : `International PDF rate is $2.00 per book. Total payable: $${totalUsd}.00 USD. Enter your payment authorization reference below for instant automated confirmation.`
                     : isBn
                       ? `আপনার ${paymentMethod === 'bkash' ? 'বিকাশ' : 'নগদ'} অ্যাপ থেকে ${PUBLISHER_INFO.phone} নম্বরে মোট ৳${totalBdt} টাকা পাঠিয়ে নিচে ট্রানজেকশন আইডি (TrxID) দিন। গেটওয়ে স্বয়ংক্রিয়ভাবে অর্ডার কনফার্ম করবে।`
                       : `Send ৳${totalBdt} BDT via ${paymentMethod === 'bkash' ? 'bKash' : 'Nagad'} to ${PUBLISHER_INFO.phone}, then enter your sender number and TrxID below for automated order confirmation.`}

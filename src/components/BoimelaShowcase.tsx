@@ -109,7 +109,7 @@ export function BoimelaShowcase({
                     <span className="text-zinc-700">
                       {isBn ? 'PDF: ' : 'PDF: '}
                       <strong className="text-[#c81922] font-bold">
-                        {isBn ? '৳৫০ / $1' : '$1.00 / ৳50'}
+                        {isBn ? '৳২০ / $2' : '$2.00 / ৳20'}
                       </strong>
                     </span>
                   </div>

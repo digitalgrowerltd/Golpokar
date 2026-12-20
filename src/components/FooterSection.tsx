@@ -61,8 +61,8 @@ export function FooterSection({ lang, onChangeLang }: FooterSectionProps) {
               {isBn ? 'মূল্য তালিকা ও ভাষা' : 'Editions & Language'}
             </p>
             <ul className="space-y-1.5 text-xs text-zinc-300 tabular-nums">
-              <li>{isBn ? 'বাংলা PDF: ৫০ টাকা / বই' : 'Bangla PDF: ৳50 BDT / book'}</li>
-              <li>{isBn ? 'আন্তর্জাতিক PDF: $1.00 USD' : 'International PDF: $1.00 USD'}</li>
+              <li>{isBn ? 'বাংলা PDF: ২০ টাকা / বই' : 'Bangla PDF: ৳20 BDT / book'}</li>
+              <li>{isBn ? 'আন্তর্জাতিক PDF: $2.00 USD' : 'International PDF: $2.00 USD'}</li>
               <li>{isBn ? 'মুদ্রিত বই: ১৫০ টাকা / বই' : 'Printed Book: ৳150 BDT / copy'}</li>
             </ul>
             <div className="pt-2 flex items-center gap-2">

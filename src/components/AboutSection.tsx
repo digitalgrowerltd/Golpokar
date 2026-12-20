@@ -96,7 +96,7 @@ export function AboutSection({ lang, onExploreBooks }: AboutSectionProps) {
 
             <p className="text-sm sm:text-base text-zinc-700 leading-relaxed">
               {isBn
-                ? 'শুধু বই ও পত্রিকা প্রকাশই নয়—নতুন প্রজন্মের মাঝে গল্পপাঠ ও সৃজনশীল চর্চা ছড়িয়ে দিতে গল্পকার নিয়মিত আয়োজন করে আসছে ঢাকা বিশ্ববিদ্যালয়ে আনন্দ সম্মিলন এবং সারাদেশের স্কুল ও কলেজগুলোতে ধারাবাহিক গল্পবলা প্রতিযোগিতা। দেশের বাতিঘর, বেঙ্গল বই ও রকমারি.কম-এর পাশাপাশি আমাদের নিজস্ব অনলাইন স্টোর থেকে ৩০% কমিশনে মুদ্রিত বই এবং মাত্র ৫০ টাকায় (আন্তর্জাতিক $1) ডিজিটাল PDF পাওয়া যাচ্ছে।'
+                ? 'শুধু বই ও পত্রিকা প্রকাশই নয়—নতুন প্রজন্মের মাঝে গল্পপাঠ ও সৃজনশীল চর্চা ছড়িয়ে দিতে গল্পকার নিয়মিত আয়োজন করে আসছে ঢাকা বিশ্ববিদ্যালয়ে আনন্দ সম্মিলন এবং সারাদেশের স্কুল ও কলেজগুলোতে ধারাবাহিক গল্পবলা প্রতিযোগিতা। দেশের বাতিঘর, বেঙ্গল বই ও রকমারি.কম-এর পাশাপাশি আমাদের নিজস্ব অনলাইন স্টোর থেকে ৩০% কমিশনে মুদ্রিত বই এবং মাত্র ২০ টাকায় (আন্তর্জাতিক $2) ডিজিটাল PDF পাওয়া যাচ্ছে।'
                 : 'Beyond publishing books and our monthly magazine, Golpokar organizes literary gatherings at the University of Dhaka and nationwide student storytelling competitions across schools and colleges. Books are available at Baatighor, Bengal Boi, Rokomari.com, and directly through Golpokar Online.'}
             </p>
 

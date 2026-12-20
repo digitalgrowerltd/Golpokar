@@ -4,6 +4,7 @@ import {
   Download,
   Home,
   Menu,
+  Search,
   ShoppingBag,
   Users,
   X,
@@ -73,8 +74,11 @@ export function HeaderBar({
   const [hoveredCatId, setHoveredCatId] = useState<Exclude<BookCategory, 'all'>>(
     BOOK_CATEGORIES[0].id
   );
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   const navContainerRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const filteredSubmenuMagazines = useMemo(
     () =>
@@ -113,6 +117,7 @@ export function HeaderBar({
       if (e.key === 'Escape') {
         setOpenDropdown(null);
         setMobileMenuOpen(false);
+        setSearchOpen(false);
       }
     };
     const handleClickOutside = (e: MouseEvent) => {
@@ -127,6 +132,81 @@ export function HeaderBar({
       document.removeEventListener('mousedown', handleClickOutside);
     };
   }, []);
+
+  useEffect(() => {
+    if (searchOpen) {
+      const timer = window.setTimeout(() => {
+        searchInputRef.current?.focus();
+      }, 40);
+      return () => window.clearTimeout(timer);
+    }
+  }, [searchOpen]);
+
+  const normalizedSearch = searchQuery.trim().toLowerCase();
+
+  const searchResults = useMemo(() => {
+    if (!normalizedSearch) {
+      return { authors: [], books: [], magazines: [] };
+    }
+    const matchesText = (...fields: (string | undefined)[]) =>
+      fields.some((f) => f && f.toLowerCase().includes(normalizedSearch));
+
+    const matchedAuthors = AUTHORS_DIRECTORY.filter((a) =>
+      matchesText(a.nameBn, a.nameEn, a.roleBn, a.roleEn)
+    ).slice(0, 6);
+
+    const matchedBooks = orderableBooks.filter((b) =>
+      matchesText(
+        b.titleBn,
+        b.titleEn,
+        b.authorBn,
+        b.authorEn,
+        b.genreBn,
+        b.genreEn,
+        b.year,
+        b.excerptBn,
+        b.excerptEn,
+        b.descriptionBn,
+        b.descriptionEn
+      )
+    );
+
+    const matchedMagazines = magazines
+      .filter((m) =>
+        matchesText(
+          m.titleBn,
+          m.titleEn,
+          m.year,
+          toBnDigits(m.year),
+          m.genreBn,
+          m.genreEn,
+          m.descriptionBn,
+          m.descriptionEn
+        )
+      )
+      .slice(0, 12);
+
+    return {
+      authors: matchedAuthors,
+      books: matchedBooks,
+      magazines: matchedMagazines,
+    };
+  }, [normalizedSearch, orderableBooks, magazines]);
+
+  const totalSearchMatches =
+    searchResults.authors.length +
+    searchResults.books.length +
+    searchResults.magazines.length;
+
+  const openSearch = () => {
+    setOpenDropdown(null);
+    setMobileMenuOpen(false);
+    setSearchOpen(true);
+  };
+
+  const closeSearch = () => {
+    setSearchOpen(false);
+  };
 
   const activeHoveredAuthor =
     AUTHORS_DIRECTORY.find((a) => a.id === hoveredAuthorId) || AUTHORS_DIRECTORY[0];
@@ -354,8 +434,21 @@ export function HeaderBar({
             </button>
           </nav>
 
-          {/* Zone 3: Bag button + mobile/tablet menu toggle */}
+          {/* Zone 3: Search button + Bag button + mobile/tablet menu toggle */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={openSearch}
+              aria-label={isBn ? 'বই, লেখক বা পত্রিকা খুঁজুন' : 'Search books, authors, or magazines'}
+              title={isBn ? 'খুঁজুন' : 'Search'}
+              className="inline-flex items-center justify-center gap-1.5 h-9 sm:h-10 px-2.5 sm:px-3 lg:px-2.5 xl:px-3 text-xs sm:text-sm font-semibold text-zinc-900 bg-amber-50 hover:bg-amber-100 border border-amber-300 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer shadow-xs"
+            >
+              <Search className="w-4 h-4 text-[#c81922] shrink-0" aria-hidden="true" />
+              <span className="hidden sm:inline lg:hidden xl:inline">
+                {isBn ? 'খুঁজুন' : 'Search'}
+              </span>
+            </button>
+
             <button
               type="button"
               onClick={onOpenCart}
@@ -1189,6 +1282,246 @@ export function HeaderBar({
           </div>
         )}
       </header>
+
+      {/* Live Search Modal */}
+      {searchOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-start justify-center bg-black/65 backdrop-blur-[2px] p-3 sm:p-6 pt-12 sm:pt-20"
+          role="dialog"
+          aria-modal="true"
+          aria-label={isBn ? 'বই, লেখক ও পত্রিকা খুঁজুন' : 'Search books, authors, and magazines'}
+          onClick={closeSearch}
+        >
+          <div
+            className="w-full max-w-2xl bg-[#fffdf8] border-2 border-amber-300 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[82vh]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Search Input Header */}
+            <div className="flex items-center gap-2.5 px-3.5 sm:px-4 py-3 border-b border-amber-200 bg-white">
+              <Search className="w-5 h-5 text-[#c81922] shrink-0" aria-hidden="true" />
+              <input
+                ref={searchInputRef}
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={
+                  isBn
+                    ? 'বইয়ের নাম, লেখক বা পত্রিকার সাল খুঁজুন...'
+                    : 'Search books, authors, or magazine year...'
+                }
+                className="flex-1 min-w-0 bg-transparent text-sm sm:text-base text-zinc-950 placeholder:text-zinc-400 outline-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    searchInputRef.current?.focus();
+                  }}
+                  className="text-xs font-semibold text-zinc-500 hover:text-zinc-900 px-2 py-1 rounded cursor-pointer shrink-0"
+                >
+                  {isBn ? 'মুছুন' : 'Clear'}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={closeSearch}
+                aria-label={isBn ? 'সার্চ বন্ধ করুন' : 'Close search'}
+                className="w-9 h-9 rounded-lg border border-zinc-200 flex items-center justify-center text-zinc-700 hover:bg-zinc-100 cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Results Area */}
+            <div className="overflow-y-auto p-3.5 sm:p-5 space-y-5 flex-1">
+              {!normalizedSearch ? (
+                <div className="space-y-4">
+                  <div>
+                    <p className="text-xs font-bold text-[#c81922] mb-2">
+                      {isBn ? 'দ্রুত ক্যাটাগরি' : 'Quick Categories'}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {BOOK_CATEGORIES.map((cat) => (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          onClick={() => {
+                            closeSearch();
+                            handleCategoryPick(cat.id);
+                          }}
+                          className="px-3 py-1.5 text-xs font-semibold text-zinc-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors cursor-pointer"
+                        >
+                          {isBn ? cat.labelBn : cat.labelEn}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-bold text-[#0d4652] mb-2">
+                      {isBn ? 'জনপ্রিয় লেখকবৃন্দ' : 'Popular Authors'}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {AUTHORS_DIRECTORY.slice(0, 8).map((author) => (
+                        <button
+                          key={author.id}
+                          type="button"
+                          onClick={() => setSearchQuery(isBn ? author.nameBn : author.nameEn)}
+                          className="px-3 py-1.5 text-xs font-medium text-zinc-700 bg-teal-50/70 hover:bg-teal-100/80 border border-teal-200 rounded-lg transition-colors cursor-pointer"
+                        >
+                          {isBn ? author.nameBn : author.nameEn}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ) : totalSearchMatches === 0 ? (
+                <div className="py-10 text-center space-y-1.5">
+                  <p className="text-sm font-bold text-zinc-800">
+                    {isBn
+                      ? `“${searchQuery}” দিয়ে কোনো ফলাফল পাওয়া যায়নি`
+                      : `No results found for “${searchQuery}”`}
+                  </p>
+                  <p className="text-xs text-zinc-500">
+                    {isBn
+                      ? 'অন্য কোনো বইয়ের নাম, লেখক অথবা সাল (যেমন: ২০১৮, কবিতা) লিখে চেষ্টা করুন।'
+                      : 'Try another title, author name, or magazine year (e.g., 2018).'}
+                  </p>
+                </div>
+              ) : (
+                <>
+                  {/* Matching Books */}
+                  {searchResults.books.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-bold text-[#c81922]">
+                        {isBn
+                          ? `প্রকাশিত বই (${toBnDigits(searchResults.books.length)})`
+                          : `Published Books (${searchResults.books.length})`}
+                      </p>
+                      <div className="space-y-2">
+                        {searchResults.books.map((book) => (
+                          <div
+                            key={book.id}
+                            className="flex items-center gap-3 p-2 rounded-xl bg-white border border-amber-200/80 hover:border-[#c81922] transition-colors"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => {
+                                closeSearch();
+                                onReadDetails(book);
+                              }}
+                              className="flex items-center gap-3 flex-1 min-w-0 text-left cursor-pointer"
+                            >
+                              <img
+                                src={book.image}
+                                alt={isBn ? book.titleBn : book.titleEn}
+                                referrerPolicy="no-referrer"
+                                className="w-11 h-14 object-cover rounded-md border border-zinc-200 shrink-0 bg-zinc-100"
+                              />
+                              <div className="min-w-0 flex-1">
+                                <p className="text-sm font-bold text-zinc-950 truncate">
+                                  {isBn ? book.titleBn : book.titleEn}
+                                </p>
+                                <p className="text-xs text-zinc-600 truncate">
+                                  {isBn ? book.authorBn : book.authorEn}
+                                </p>
+                                <p className="text-[11px] font-semibold text-[#c81922] tabular-nums mt-0.5">
+                                  {isBn
+                                    ? `মুদ্রিত ${formatBdt(book.printPriceBdt, 'bn')} · PDF ৳২০`
+                                    : `Print ${formatBdt(book.printPriceBdt, 'en')} · PDF $2.00`}
+                                </p>
+                              </div>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                closeSearch();
+                                onAddToCart(book, 'print', true);
+                              }}
+                              className="px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold text-white bg-[#c81922] hover:bg-[#a3141c] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
+                            >
+                              {isBn ? 'অর্ডার' : 'Order'}
+                            </button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Matching Authors */}
+                  {searchResults.authors.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-bold text-[#0d4652]">
+                        {isBn
+                          ? `লেখক সমূহ (${toBnDigits(searchResults.authors.length)})`
+                          : `Authors (${searchResults.authors.length})`}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {searchResults.authors.map((author) => (
+                          <button
+                            key={author.id}
+                            type="button"
+                            onClick={() => {
+                              closeSearch();
+                              handleAuthorPick(author.id);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0d4652] bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-lg cursor-pointer"
+                          >
+                            <Users className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            <span>{isBn ? author.nameBn : author.nameEn}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Matching Monthly Magazines */}
+                  {searchResults.magazines.length > 0 && (
+                    <div className="space-y-2">
+                      <p className="text-xs font-bold text-[#0d4652]">
+                        {isBn
+                          ? `মাসিক গল্পকার পত্রিকা (${toBnDigits(searchResults.magazines.length)})`
+                          : `Monthly Magazines (${searchResults.magazines.length})`}
+                      </p>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {searchResults.magazines.map((mag) => (
+                          <button
+                            key={mag.id}
+                            type="button"
+                            onClick={() => {
+                              closeSearch();
+                              onReadDetails(mag);
+                            }}
+                            className="flex items-center gap-2.5 p-2 rounded-xl bg-white border border-teal-200/80 hover:border-[#0d4652] text-left transition-colors cursor-pointer"
+                          >
+                            <img
+                              src={mag.image}
+                              alt={isBn ? mag.titleBn : mag.titleEn}
+                              referrerPolicy="no-referrer"
+                              className="w-10 h-13 object-cover rounded border border-zinc-200 shrink-0 bg-zinc-100"
+                            />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-xs font-bold text-zinc-950 truncate">
+                                {isBn ? mag.titleBn : mag.titleEn}
+                              </p>
+                              <p className="text-[11px] font-semibold text-[#0d4652] tabular-nums mt-0.5">
+                                {isBn
+                                  ? `মুদ্রিত ${formatBdt(mag.printPriceBdt, 'bn')} · PDF ৳২০`
+                                  : `Print ${formatBdt(mag.printPriceBdt, 'en')} · PDF $2.00`}
+                              </p>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

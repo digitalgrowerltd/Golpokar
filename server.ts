@@ -363,7 +363,7 @@ async function startServer() {
         ? `bKash Verified (${PUBLISHER_INFO.phone})`
         : paymentMethod === 'nagad'
           ? `Nagad Verified (${PUBLISHER_INFO.phone})`
-          : 'International Gateway Verified ($1/PDF)';
+          : 'International Gateway Verified ($2/PDF)';
 
     const confirmedOrder: ConfirmedOrder = {
       orderCode,
@@ -457,7 +457,7 @@ async function startServer() {
         })),
         {
           heading: 'Boimela 2027 Book Fair Announcements',
-          body: 'Visit Golpokar Publications at Ekushey Boimela 2027 or order online at golpokar.org. Featured new titles: Seisob Aloron (Zia Sayeed), Nitantoi Sohoj Sorol (Mahbub Kaderi), Palliative Care, Empathy & Death Cafe (Asif Hasan Nabi), Kichuta Golpo Bakita Jibon (Morshedul Islam), and Moron Panir Nao (Lutfor Rahman Mondol). Printed books 150 BDT each; digital PDFs 50 BDT ($1 internationally). bKash & Nagad: 01711-880206.',
+          body: 'Visit Golpokar Publications at Ekushey Boimela 2027 or order online at golpokar.org. Featured new titles: Seisob Aloron (Zia Sayeed), Nitantoi Sohoj Sorol (Mahbub Kaderi), Palliative Care, Empathy & Death Cafe (Asif Hasan Nabi), Kichuta Golpo Bakita Jibon (Morshedul Islam), and Moron Panir Nao (Lutfor Rahman Mondol). Printed books 150 BDT each; digital PDFs 20 BDT ($2 internationally). bKash & Nagad: 01711-880206.',
         },
       ]
     );

@@ -97,7 +97,7 @@ function BookProductCard({
         </div>
 
         <div className="space-y-2 pt-2 border-t border-amber-100">
-          {/* Format Toggle: Print (dynamic price, 150 BDT default) vs PDF (50 BDT / $1 USD) */}
+          {/* Format Toggle: Print (dynamic price, 150 BDT default) vs PDF (20 BDT / $2 USD) */}
           <div
             className="grid grid-cols-2 gap-1 p-0.5 bg-amber-50 border border-amber-200/80 rounded-lg"
             role="group"
@@ -123,7 +123,7 @@ function BookProductCard({
                   : 'text-zinc-700 hover:text-zinc-950'
               }`}
             >
-              {isBn ? 'PDF ৳৫০' : 'PDF $1'}
+              {isBn ? 'PDF ৳২০' : 'PDF $2'}
             </button>
           </div>
 
@@ -206,8 +206,8 @@ export function BookstoreSection({
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-zinc-700 leading-relaxed">
               {isBn
-                ? 'প্রতিটি বইয়ের মুদ্রিত মূল্য পাশে দেওয়া আছে (অন্যান্য প্রকাশনা ১৫০ টাকা) · ডিজিটাল PDF ৫০ টাকা ($1)। বিকাশ ও নগদ: 01711-880206'
-                : 'Printed editions priced individually (default ৳150 BDT) · Digital PDF $1.00 / ৳50 BDT. bKash & Nagad: 01711-880206'}
+                ? 'প্রতিটি বইয়ের মুদ্রিত মূল্য পাশে দেওয়া আছে (অন্যান্য প্রকাশনা ১৫০ টাকা) · ডিজিটাল PDF ২০ টাকা ($2)। বিকাশ ও নগদ: 01711-880206'
+                : 'Printed editions priced individually (default ৳150 BDT) · Digital PDF $2.00 / ৳20 BDT. bKash & Nagad: 01711-880206'}
             </p>
           </div>
 
